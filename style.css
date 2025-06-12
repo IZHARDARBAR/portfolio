@@ -1,0 +1,663 @@
+
+        /* style.css */
+
+        :root {
+            --primary-orange: #FF4500; /* Or #FF4D00 */
+            --dark-bg: #000000;
+            --text-light: #f8f9fa;
+            --text-muted-custom: #adb5bd; /* Bootstrap's muted color */
+            --section-dark-bg: #111111; /* Slightly lighter than pure black */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding-top: 70px; /* Account for fixed navbar */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+        }
+
+        .text-orange {
+            color: var(--primary-orange) !important;
+        }
+
+        .bg-orange {
+            background-color: var(--primary-orange) !important;
+        }
+
+        .bg-dark-section {
+            background-color: var(--section-dark-bg);
+            color: var(--text-light);
+        }
+
+        .bg-dark-section .text-muted { /* Make muted text lighter on dark sections */
+            color: #999 !important;
+        }
+        .text-muted-light { /* For paragraphs within dark sections */
+            color: #ccc !important;
+        }
+
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.85); /* Semi-transparent black */
+            backdrop-filter: blur(5px); /* Optional: for glass effect */
+            border-bottom: 1px solid #222;
+            padding-top: 0.8rem;
+            padding-bottom: 0.8rem;
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Added box-shadow transition */
+        }
+
+        /* Navbar scrolled state */
+        .navbar.scrolled {
+            background-color: #000; /* More solid black */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15); /* Subtle shadow when scrolled */
+        }
+
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light) !important;
+        }
+        .navbar-brand span {
+            color: var(--primary-orange);
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            margin-left: 10px;
+            margin-right: 10px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-orange) !important;
+        }
+
+        .btn-orange {
+            background-color: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .btn-orange:hover {
+            background-color: #e03e00; /* Darker orange */
+            border-color: #e03e00;
+            color: white;
+        }
+        .btn-orange-outline {
+            border: 1px solid var(--primary-orange);
+            color: var(--primary-orange);
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 0 5px;
+        }
+        .btn-orange-outline:hover, .btn-orange-outline.active {
+            background-color: var(--primary-orange);
+            color: white;
+        }
+
+        .btn-outline-light {
+            border-color: var(--text-light);
+            color: var(--text-light);
+            padding: 10px 25px;
+            border-radius: 5px;
+        }
+        .btn-outline-light:hover {
+            background-color: var(--text-light);
+            color: var(--dark-bg);
+        }
+        .btn-outline-dark { /* For light backgrounds */
+            border-color: #333;
+            color: #333;
+            padding: 10px 25px;
+            border-radius: 5px;
+        }
+        .btn-outline-dark:hover {
+            background-color: #333;
+            color: white;
+        }
+
+
+        /* Hero Section - MODIFIED */
+        #hero {
+            width: 100%;
+            min-height: 80vh;
+            background-color: var(--section-dark-bg);
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+        /* End of Hero Section specific parent styling */
+
+        #hero h1 {
+            font-size: 3.5rem; /* Responsive font size */
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        #hero h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-muted-custom);
+        }
+        .hello-badge {
+            display: inline-block;
+            /* background-color: var(--primary-orange); */
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .hero-img img {
+            max-width: 100%;
+            height:500px;
+            border-radius: 10px;
+            /* Consider box-shadow or other effects here */
+        }
+        .scroll-down-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-orange);
+            border-radius: 50%;
+            color: var(--primary-orange);
+            text-align: center;
+            line-height: 36px; /* Adjust for border */
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .scroll-down-icon:hover {
+            background-color: var(--primary-orange);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Section Titles */
+        .section-subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: inherit; /* Inherits from parent, good for dark/light sections */
+        }
+        .bg-dark-section .section-title {
+            color: var(--text-light);
+        }
+        #about .section-title { /* About section title is on light bg */
+            color: #333;
+        }
+
+
+        /* About Me Section */
+        #about {
+            background-color: #f8f9fa; /* Light background for this section */
+            color: #333; /* Darker text for light background */
+        }
+        #about .text-muted {
+            color: #6c757d !important;
+        }
+        .about-img-container {
+            position: relative;
+        }
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .experience-badge .experience-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+            line-height: 1;
+        }
+        .skills .progress {
+            height: 10px;
+            border-radius: 5px;
+            background-color: #e9ecef; /* Lighter background for progress bar */
+        }
+        .skills .progress-bar {
+            border-radius: 5px;
+        }
+        .skills span {
+            font-weight: 500;
+        }
+
+        /* Services Section */
+        .service-item {
+            background-color: #1a1a1a; /* Slightly lighter card bg */
+            padding: 30px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 69, 0, 0.1);
+        }
+        .service-item .icon {
+            font-size: 2.5rem;
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+        }
+        .service-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        /* Stats Section */
+        #stats {
+            background-color: #f8f9fa; /* Light background */
+            color: #333;
+        }
+        .stat-item {
+            padding: 20px;
+        }
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .stat-item p {
+            font-size: 1rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-item.highlight {
+            background-color: var(--primary-orange);
+            color: white;
+            border-radius: 8px;
+        }
+        .stat-item.highlight h3, .stat-item.highlight p {
+            color: white;
+        }
+
+        /* Portfolio Section */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+        }
+        .portfolio-item img {
+            transition: transform 0.5s ease;
+            display: block;
+            
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .portfolio-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            color:white;
+            padding: 20px;
+            opacity: 0; /* Hidden by default, visible on hover */
+            transition: opacity 0.5s ease;
+        }
+        .portfolio-item:hover .portfolio-info {
+            opacity: 1;
+        }
+        .portfolio-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .portfolio-info p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            color: #ddd;
+        }
+        .img-fluid{
+            height:600px;
+        }
+        .portfolio-info a {
+    color:var(--primary-orange);
+    text-decoration: none;
+        }
+
+    .portfolio-info a:hover {
+    color: var(--primary-orange);
+            }
+
+        /* Testimonials Section - UPDATED */
+        #testimonials {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .testimonial-item {
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #eee;
+            cursor: pointer; /* Added for clickability feedback */
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease; /* Added transition */
+        }
+        /* Optional: Add a slight scale effect on hover for non-active cards */
+        .testimonial-item:not(.highlight-testimonial):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-item.highlight-testimonial {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            border-color: var(--primary-orange);
+            transform: scale(1.05); /* Optional: make active card slightly larger */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Enhance shadow for active */
+        }
+        .testimonial-item.highlight-testimonial small,
+        .testimonial-item.highlight-testimonial p {
+            color: #ccc;
+        }
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            object-fit: cover;
+            border: 3px solid var(--primary-orange);
+        }
+        .testimonial-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #333; /* Default color for h4 */
+        }
+        /* Ensure h4 color changes in highlighted testimonial */
+        .testimonial-item.highlight-testimonial h4 {
+            color: var(--text-light);
+        }
+        .testimonial-item small {
+            font-size: 0.9rem;
+            color: #6c757d; /* Default color for small */
+        }
+        .testimonial-item p {
+            font-style: italic;
+            color: #555; /* Default color for p */
+        }
+        .testimonial-dots {
+            text-align: center;
+        }
+        .testimonial-dots .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease; /* Added transition for dot color change */
+        }
+        .testimonial-dots .dot.active {
+            background-color: var(--primary-orange);
+        }
+        /* End of Testimonials Section UPDATED */
+
+
+        /* CTA Section */
+        #cta {
+            background: linear-gradient(rgba(20,20,20,0.8), rgba(20,20,20,0.8)), url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+        }
+        #cta h2 {
+            font-size: 2.2rem;
+        }
+        #cta p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Latest Blog Section */
+        #blog {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .blog-card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .blog-card .card-img-top {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            height: 200px; /* Fixed height for blog card images */
+            object-fit: cover; /* Ensure images cover the area well */
+        }
+        .blog-card .card-body {
+            text-align: left;
+        }
+        .blog-card .card-title {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+        .blog-card .card-text small {
+            color: #777;
+        }
+        .blog-card .btn-link.text-orange:hover {
+            text-decoration: none;
+            color: #e03e00 !important;
+        }
+
+        /* Blog Detail Modal */
+        .blog-detail-modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1050;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            background-color: rgba(0,0,0,0.85);
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+
+        .blog-detail-modal-content {
+            background-color: #f8f9fa;
+            color: #333;
+            margin: auto;
+            padding: 25px 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeInModal 0.4s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .blog-detail-modal-content .section-title {
+            color: #222;
+            font-size: 2rem;
+        }
+        .blog-detail-modal-content .text-muted small {
+            color: #555;
+        }
+
+        #blogDetailImageContainer img {
+            max-height: 350px;
+            width: auto;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-radius: 5px; /* Add some rounding to the modal image */
+        }
+
+        #blogDetailBody p, #blogDetailBody ul, #blogDetailBody h4 {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        #blogDetailBody h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+            margin-top: 1.5rem;
+        }
+        #blogDetailBody ul {
+            padding-left: 20px;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        #blog.content-hidden {
+            filter: blur(4px);
+            opacity: 0.6;
+            pointer-events: none;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+
+
+        /* Footer */
+        footer p {
+            margin-bottom: 0.25rem;
+            color: #aaa;
+        }
+        footer p small {
+            color: #777;
+        }
+        .icons{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 10px; /* Added some margin for spacing */
+        }
+        #facebook, #instagram, #github, #whatsapp { /* Corrected githun to github */
+          transition: transform 0.2s;
+        }
+
+        /* Hover bounce animations for each icon */
+        #facebook:hover,
+        #instagram:hover,
+        #whatsapp:hover,
+        #github:hover {
+          animation: bounce 0.6s ease-in-out;
+        }
+
+        /* Bounce keyframes */
+        @keyframes bounce {
+          0%   { transform: translateY(0); }
+          30%  { transform: translateY(-10px); }
+          50%  { transform: translateY(0); }
+          70%  { transform: translateY(-5px); }
+          100% { transform: translateY(0); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991.98px) {
+            #hero {
+                text-align: center;
+                min-height: auto;
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            #hero h2 {
+                font-size: 1rem;
+            }
+            .hero-img {
+                margin-top: 30px;
+            }
+            .scroll-down-icon {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .navbar-nav {
+                text-align: center;
+                margin-top: 15px;
+            }
+            .nav-item .btn-orange {
+                margin-top: 10px;
+            }
+            .experience-badge {
+                position: static;
+                margin-top: 20px;
+                margin-left: auto;
+                margin-right: auto;
+                display: inline-block;
+            }
+            .blog-detail-modal-content {
+                max-width: 90%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+            .portfolio-filters .btn {
+                margin-bottom: 5px;
+            }
+            #cta h2 {
+                font-size: 1.8rem;
+            }
+            .blog-detail-modal {
+                padding-top: 60px; /* Less padding on smaller screens */
+            }
+            .blog-detail-modal-content .section-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Add a simple animation for hero image */
+        .animated {
+          animation: up-down 2s ease-in-out infinite alternate-reverse both;
+        }
+
+        @keyframes up-down {
+          0% {
+            transform: translateY(10px);
+          }
+          100% {
+            transform: translateY(-10px);
+          }
+        }
