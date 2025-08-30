@@ -1,4 +1,4 @@
-:root {
+ :root {
     --primary-orange: #FF4500; /* Or #FF4D00 */
     --dark-bg: #000000;
     --text-light: #f8f9fa;
@@ -547,7 +547,7 @@ body.modal-open {
 }
 
 
-/* Footer */
+/* Footer (OLD) - Kept for reference, but new styles will override */
 footer p {
     margin-bottom: 0.25rem;
     color: #aaa;
@@ -658,3 +658,68 @@ footer p small {
     transform: translateY(-10px);
   }
 }
+
+/* === START: CONTACT FORM & NEW FOOTER STYLES === */
+
+/* Updated Footer Section Titles */
+#contact .section-title {
+    color: var(--text-light);
+}
+
+#contact .text-muted {
+    color: #999 !important;
+}
+
+/* Contact Form Input Styling */
+.contact-form .form-control {
+    background-color: #2a2a2a; /* Dark background for inputs */
+    border: 1px solid #444;
+    color: var(--text-light);
+    border-radius: 5px;
+    padding: 12px 15px;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form .form-control::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+  color: #888;
+  opacity: 1; /* Firefox */
+}
+
+.contact-form .form-control:focus {
+    background-color: #333;
+    color: var(--text-light);
+    border-color: var(--primary-orange); /* Highlight with theme color */
+    box-shadow: none; /* Remove default Bootstrap glow */
+}
+
+.contact-form textarea.form-control {
+    resize: vertical; /* Allow vertical resizing only */
+}
+
+/* Form result message styling */
+#form-result {
+    font-weight: 500;
+}
+
+/* Social Icons in Footer */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.social-icon {
+    color: #aaa;
+    font-size: 1.2rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.social-icon:hover {
+    color: var(--primary-orange);
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+/* This removes the old footer icons styling. You can delete the old #facebook, #instagram, etc. CSS rules */
+footer .icons {
+    display: none; /* Hide the old icons container if you haven't removed it */
+}
+
+/* === END: CONTACT FORM & FOOTER STYLES === */

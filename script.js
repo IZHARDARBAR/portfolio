@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- All your existing JavaScript goes here ---
+
     const navbar = document.querySelector('.navbar');
     const navOffset = navbar ? navbar.offsetHeight : 70; // Dynamic or fallback
 
@@ -15,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 2. Smooth scrolling for internal links
+    const internalLinks = document.querySelectorAll('a[href^="#"]');
     internalLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const targetId = this.getAttribute('href');
@@ -142,9 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // === "Download CV" Button JavaScript code hata diya gaya hai ===
-    // HTML ka 'download' attribute ab iska kaam karega.
-
     // --- Blog Modal Functionality ---
     const blogSectionElement = document.getElementById('blog');
     const blogDetailModal = document.getElementById('blogDetailModal');
@@ -233,4 +233,56 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.warn("One or more blog modal elements are missing from the DOM.");
     }
+    
+    // --- NEW: Contact Form Submission using Web3Forms ---
+    const contactForm = document.getElementById('contact-form');
+    const formResult = document.getElementById('form-result');
+
+    if (contactForm && formResult) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent the default form submission
+
+            const formData = new FormData(contactForm);
+            const object = {};
+            formData.forEach((value, key) => {
+                object[key] = value;
+            });
+            const json = JSON.stringify(object);
+
+            formResult.innerHTML = "Sending...";
+            formResult.style.color = '#ccc';
+
+            fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                })
+                .then(async (response) => {
+                    let jsonResponse = await response.json();
+                    if (response.status == 200) {
+                        formResult.innerHTML = jsonResponse.message || "Form submitted successfully!";
+                        formResult.style.color = 'green';
+                    } else {
+                        console.log(response);
+                        formResult.innerHTML = jsonResponse.message || "Something went wrong!";
+                        formResult.style.color = 'red';
+                    }
+                })
+                .catch(error => {
+                    console.log(error);
+                    formResult.innerHTML = "Something went wrong!";
+                    formResult.style.color = 'red';
+                })
+                .then(function() {
+                    contactForm.reset(); // Clear the form fields
+                    setTimeout(() => {
+                        formResult.innerHTML = ''; // Clear the message after 5 seconds
+                    }, 5000);
+                });
+        });
+    }
+    
 });

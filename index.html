@@ -347,30 +347,75 @@
     </div>
 
 
-    <!-- Footer (This is also the Contact section target) -->
-    <footer id="contact" class="py-4 bg-dark-section text-center">
+    <!-- === START: UPDATED FOOTER / CONTACT SECTION === -->
+    <footer id="contact" class="py-5 bg-dark-section">
         <div class="container">
-            <p class="mb-0">© 2024 CodER - Izhar darbar. All Rights Reserved.</p>
-            <div class="icons">
-                <div id="facebook">
-                    <a href="https://www.facebook.com" target="_blank">
-                 <i class="fa-brands fa-2x fa-facebook"></i></a>
+            <!-- Section Title -->
+            <div class="text-center mb-5">
+                <h3 class="section-subtitle text-orange">Contact</h3>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="text-muted">Have a project or question? I'd love to hear from you.</p>
+            </div>
+    
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Contact Form -->
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+    
+                        <!-- IMPORTANT: Replace with your Access Key from web3forms.com -->
+                        <input type="hidden" name="access_key" value="8b3d5086-9041-49f7-be89-626f4675e71f">
+    
+                        <!-- Optional: Customize the subject of the email you receive -->
+                        <input type="hidden" name="subject" value="New Contact Form Submission from Your Portfolio">
+                        <!-- Optional: Redirect to a custom thank you page -->
+                        <input type="hidden" name="redirect" value="https://web3forms.com/success">
+    
+    
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="form_subject" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        
+                        <!-- Honeypot for spam protection -->
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+    
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-orange btn-lg">Send Message</button>
+                        </div>
+                        
+                        <!-- Result message for the user -->
+                        <div id="form-result" class="mt-4 text-center"></div>
+                    </form>
                 </div>
-                <div id="instagram">
-                    <a href="https://www.instagram.com/" target="_blank">
-                   <i class="fa-brands fa-2x fa-instagram"></i></a>
+            </div>
+    
+            <!-- Social Icons and Copyright -->
+            <div class="text-center mt-5">
+                 <div class="social-icons mb-3">
+                    <a href="https://www.facebook.com" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="https://pk.linkedin.com/" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
                 </div>
-                <div id="github">
-                 <a href="https://github.com/" target="_blank">
-                 <i class="fa-brands fa-2x fa-github"></i></a>
-                </div>
-                <div id="whatsapp">
-                 <a href="https://pk.linkedin.com/" target="_blank">
-                 <i class="fa-brands fa-2x fa-linkedin"></i>
-                </div>
+                <p class="mb-0 text-muted-light">© 2024 CodER - Izhar darbar. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
+    <!-- === END: UPDATED FOOTER / CONTACT SECTION === -->
 
     <!-- Bootstrap JS, Popper.js, and jQuery -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
