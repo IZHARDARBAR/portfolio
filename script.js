@@ -247,6 +247,9 @@ document.addEventListener('DOMContentLoaded', () => {
             formData.forEach((value, key) => {
                 object[key] = value;
             });
+
+            object["access_key"] = "8b3d5086-9041-49f7-be89-626f4675e71f";
+
             const json = JSON.stringify(object);
 
             formResult.innerHTML = "Sending...";
